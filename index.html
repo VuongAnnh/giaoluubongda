@@ -46,80 +46,86 @@
   /* ── Editable Score ── */
   .score-display{margin:32px 0 0;display:flex;align-items:center;justify-content:center;gap:8px}
   .score-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .score-input{
-    font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;
-    width:80px;text-align:center;
-    background:transparent;border:2px solid transparent;border-radius:12px;
-    outline:none;color:inherit;
-    transition:border-color .25s,background .25s;
-    -moz-appearance:textfield;
-  }
-  .score-input::-webkit-outer-spin-button,
-  .score-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .score-input{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;width:80px;text-align:center;background:transparent;border:2px solid transparent;border-radius:12px;outline:none;color:inherit;transition:border-color .25s,background .25s;-moz-appearance:textfield}
+  .score-input::-webkit-outer-spin-button,.score-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .score-input:hover{border-color:var(--border);background:var(--surface-alt)}
   .score-input:focus{border-color:var(--gold);background:var(--surface-alt)}
   .score-input.left{color:var(--team9x)}
   .score-input.right{color:var(--team8x)}
   .score-sep{font-family:'Space Grotesk',sans-serif;font-size:32px;color:var(--text-dim);flex-shrink:0}
-
   .score-btns{display:flex;gap:4px}
-  .score-btn{
-    width:28px;height:28px;border-radius:6px;border:1px solid var(--border);
-    background:var(--surface-alt);color:var(--text-dim);font-size:16px;font-weight:700;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;
-    transition:all .2s;font-family:'Space Grotesk',sans-serif;
-  }
+  .score-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text-dim);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Space Grotesk',sans-serif}
   .score-btn:hover{border-color:var(--gold);color:var(--gold)}
   .score-btn:active{transform:scale(.9)}
-
-  .score-save-indicator{
-    font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500;
-    transition:all .3s;margin-top:8px;min-height:20px;
-  }
+  .score-save-indicator{font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500;transition:all .3s;margin-top:8px;min-height:20px}
   .score-save-indicator.saving{background:rgba(251,191,36,0.15);color:var(--gold)}
   .score-save-indicator.saved{background:rgba(52,211,153,0.15);color:var(--green)}
-
   .score-hint{font-size:11px;color:var(--text-dim);margin-top:8px;opacity:.6}
 
+  /* ── Stats ── */
   .stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
   .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
   .stat-value{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--gold)}
   .stat-label{font-size:11px;color:var(--text-dim);margin-top:4px}
 
-  .bet-section{margin:32px 0}
+  /* ── Prediction Section ── */
+  .predict-section{margin:32px 0}
   .section-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:16px;text-align:center}
   .section-header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
   .section-header .section-title{margin-bottom:0}
 
-  .odds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
-  .odd-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 12px;text-align:center;cursor:pointer;transition:border-color .25s,background .25s,transform .15s;user-select:none}
-  .odd-card:hover{background:var(--surface-alt);transform:translateY(-2px)}
-  .odd-card.selected-9x{border-color:var(--team9x);background:rgba(244,63,94,0.08)}
-  .odd-card.selected-draw{border-color:var(--draw);background:rgba(167,139,250,0.08)}
-  .odd-card.selected-8x{border-color:var(--team8x);background:rgba(59,130,246,0.08)}
-  .odd-label{font-size:12px;color:var(--text-dim);margin-bottom:6px}
-  .odd-value{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700}
-  .odd-card:nth-child(1) .odd-value{color:var(--team9x)}
-  .odd-card:nth-child(2) .odd-value{color:var(--draw)}
-  .odd-card:nth-child(3) .odd-value{color:var(--team8x)}
-  .odd-percent{font-size:11px;color:var(--text-dim);margin-top:6px}
+  /* Pick cards */
+  .pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+  .pick-card{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:20px 12px;text-align:center;cursor:pointer;transition:border-color .25s,background .25s,transform .15s;user-select:none}
+  .pick-card:hover{background:var(--surface-alt);transform:translateY(-2px)}
+  .pick-card.active-9x{border-color:var(--team9x);background:rgba(244,63,94,0.1)}
+  .pick-card.active-draw{border-color:var(--draw);background:rgba(167,139,250,0.1)}
+  .pick-card.active-8x{border-color:var(--team8x);background:rgba(59,130,246,0.1)}
+  .pick-label{font-size:12px;color:var(--text-dim);margin-bottom:6px}
+  .pick-icon{font-size:28px;margin-bottom:4px}
+  .pick-text{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700}
+  .pick-card:nth-child(1) .pick-text{color:var(--team9x)}
+  .pick-card:nth-child(2) .pick-text{color:var(--draw)}
+  .pick-card:nth-child(3) .pick-text{color:var(--team8x)}
+  .pick-percent{font-size:11px;color:var(--text-dim);margin-top:6px}
 
-  .bet-form{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
-  .bet-form label{display:block;font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
-  .input-row{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-  .input-row input{flex:1;min-width:140px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
-  .input-row input:focus{border-color:var(--gold)}
-  .quick-amounts{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-  .quick-btn{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;padding:6px 14px;color:var(--text-dim);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
-  .quick-btn:hover{border-color:var(--gold);color:var(--gold)}
-  .payout-preview{background:var(--surface-alt);border-radius:8px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px}
-  .payout-label{font-size:13px;color:var(--text-dim)}
-  .payout-amount{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--green)}
-  .btn-bet{width:100%;padding:14px;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:#0a0e1a;background:linear-gradient(135deg,var(--gold),#f59e0b);cursor:pointer;transition:opacity .2s,transform .15s}
-  .btn-bet:hover{opacity:.9;transform:translateY(-1px)}
-  .btn-bet:active{transform:translateY(0)}
-  .btn-bet:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  /* Predict form */
+  .predict-form{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+  .predict-form label{display:block;font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
 
+  .name-input{width:100%;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;margin-bottom:16px}
+  .name-input:focus{border-color:var(--gold)}
+
+  .pred-score-section{margin-bottom:20px}
+  .pred-score-label{font-size:13px;color:var(--text-dim);margin-bottom:10px;text-align:center}
+  .pred-score-row{display:flex;align-items:center;justify-content:center;gap:12px}
+  .pred-team-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .pred-team-name{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700}
+  .pred-team-name.t9x{color:var(--team9x)}
+  .pred-team-name.t8x{color:var(--team8x)}
+  .pred-score-input{
+    font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;
+    width:64px;height:64px;text-align:center;
+    background:var(--surface-alt);border:2px solid var(--border);border-radius:12px;
+    outline:none;color:var(--text);transition:border-color .25s;
+    -moz-appearance:textfield;
+  }
+  .pred-score-input::-webkit-outer-spin-button,.pred-score-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .pred-score-input:focus{border-color:var(--gold)}
+  .pred-score-input.t9x:focus{border-color:var(--team9x)}
+  .pred-score-input.t8x:focus{border-color:var(--team8x)}
+  .pred-score-sep{font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--text-dim);margin-top:20px}
+
+  .pred-validation{text-align:center;font-size:12px;margin:8px 0 16px;min-height:18px;transition:all .3s}
+  .pred-validation.error{color:var(--red)}
+  .pred-validation.ok{color:var(--green)}
+
+  .btn-predict{width:100%;padding:14px;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:#0a0e1a;background:linear-gradient(135deg,var(--gold),#f59e0b);cursor:pointer;transition:opacity .2s,transform .15s}
+  .btn-predict:hover{opacity:.9;transform:translateY(-1px)}
+  .btn-predict:active{transform:translateY(0)}
+  .btn-predict:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  /* ── Players ── */
   .players-section{margin:32px 0}
   .players-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:600px){.players-grid{grid-template-columns:1fr}}
@@ -144,18 +150,20 @@
   .save-indicator.saved{background:rgba(52,211,153,0.15);color:var(--green)}
   .save-indicator.unsaved{background:rgba(248,113,113,0.15);color:var(--red)}
 
-  .leaderboard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin:32px 0 48px}
-  .lb-empty{text-align:center;padding:24px;color:var(--text-dim);font-size:14px}
-  .lb-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .lb-row:last-child{border-bottom:none}
-  .lb-rank{font-family:'Space Grotesk',sans-serif;font-weight:700;width:28px;text-align:center}
-  .lb-rank-1{color:var(--gold)}.lb-rank-2{color:#94a3b8}.lb-rank-3{color:#cd7f32}
-  .lb-name{flex:1}
-  .lb-amount{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--green)}
-  .lb-pick{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600}
-  .lb-pick-9x{background:rgba(244,63,94,0.15);color:var(--team9x)}
-  .lb-pick-draw{background:rgba(167,139,250,0.15);color:var(--draw)}
-  .lb-pick-8x{background:rgba(59,130,246,0.15);color:var(--team8x)}
+  /* ── Predictions Leaderboard ── */
+  .predictions-board{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin:32px 0 48px}
+  .pred-empty{text-align:center;padding:24px;color:var(--text-dim);font-size:14px}
+  .pred-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .pred-row:last-child{border-bottom:none}
+  .pred-rank{font-family:'Space Grotesk',sans-serif;font-weight:700;width:28px;text-align:center;flex-shrink:0}
+  .pred-r-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pred-row-bottom{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .pred-r-pick{font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;flex-shrink:0;white-space:nowrap}
+  .pred-r-pick.pick-9x{background:rgba(244,63,94,0.15);color:var(--team9x)}
+  .pred-r-pick.pick-draw{background:rgba(167,139,250,0.15);color:var(--draw)}
+  .pred-r-pick.pick-8x{background:rgba(59,130,246,0.15);color:var(--team8x)}
+  .pred-r-score{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;flex-shrink:0;min-width:50px;text-align:center}
+
   .lb-loading{text-align:center;padding:24px;color:var(--text-dim)}
   @keyframes spin{to{transform:rotate(360deg)}}
   .spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:8px}
@@ -170,328 +178,69 @@
 
   /* ── Mobile responsive ── */
   @media (max-width: 600px) {
-    .container {
-      width: 100%;
-      padding: 0 12px;
+    .container{width:100%;padding:0 12px}
+    header{padding:28px 0 18px}
+    .live-badge{font-size:10px;padding:5px 12px;margin-bottom:12px}
+    header h1{font-size:30px;line-height:1.12;margin-bottom:7px}
+    header p{font-size:13px;line-height:1.45;padding:0 12px}
+    .status-bar{font-size:11px;margin:-2px 0 12px}
+    .match-card{padding:24px 14px 22px;margin:16px 0;border-radius:14px}
+    .match-meta{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;line-height:1.4;margin-bottom:22px}
+    .match-meta span{margin:0}
+    .match-meta span:nth-child(even){display:none}
+    .versus-row{flex-direction:column;gap:14px;flex-wrap:nowrap}
+    .team{width:100%;min-width:0;gap:7px}
+    .team-badge{width:70px;height:70px;font-size:23px}
+    .team-name{font-size:18px}
+    .team-desc{max-width:270px;font-size:11px;line-height:1.4}
+    .vs-divider{width:36px;height:36px;font-size:13px;margin:0}
+    .score-display{margin-top:22px;gap:5px}
+    .score-input{width:68px;font-size:46px}
+    .score-sep{font-size:27px}
+    .score-btn{width:26px;height:26px}
+    .score-hint{font-size:10px;line-height:1.4;margin:8px auto 0;max-width:250px}
+    .stats-bar{grid-template-columns:1fr;gap:8px;margin:16px 0}
+    .stat-card{padding:11px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left}
+    .stat-value{font-size:20px;order:2}
+    .stat-label{margin-top:0;font-size:11px}
+    .predict-section,.players-section{margin:24px 0}
+    .section-title{font-size:17px;margin-bottom:12px}
+    .pick-grid{grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+    .pick-card{padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left}
+    .pick-icon{font-size:22px;margin-bottom:0}
+    .pick-text{font-size:14px}
+    .pick-label{display:none}
+    .pick-percent{margin-top:0;margin-left:auto}
+    .predict-form{padding:16px}
+    .name-input{padding:11px 12px;font-size:13px}
+    .pred-score-input{width:56px;height:56px;font-size:30px}
+    .pred-score-sep{font-size:22px;margin-top:16px}
+    .players-grid{grid-template-columns:1fr;gap:10px}
+    .player-list-header{padding:12px 14px;font-size:13px}
+    .player-item{gap:3px;padding:7px 8px}
+    .player-item .p-num,.player-item .p-name,.player-item .p-pos{font-size:12px;padding:4px}
+    .player-item .p-num{width:34px}
+    .player-item .p-pos{width:52px}
+    .player-item .btn-del{opacity:1;font-size:12px}
+    .predictions-board{padding:16px 12px;margin:24px 0 32px;overflow:visible}
+    .pred-row{
+      display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;
+      gap:4px 8px;font-size:12px;padding:10px 0;align-items:center;
     }
-
-    header {
-      padding: 28px 0 18px;
-    }
-
-    .live-badge {
-      font-size: 10px;
-      padding: 5px 12px;
-      margin-bottom: 12px;
-    }
-
-    header h1 {
-      font-size: 30px;
-      line-height: 1.12;
-      margin-bottom: 7px;
-    }
-
-    header p {
-      font-size: 13px;
-      line-height: 1.45;
-      padding: 0 12px;
-    }
-
-    .status-bar {
-      font-size: 11px;
-      margin: -2px 0 12px;
-    }
-
-    .match-card {
-      padding: 24px 14px 22px;
-      margin: 16px 0;
-      border-radius: 14px;
-    }
-
-    .match-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      line-height: 1.4;
-      margin-bottom: 22px;
-    }
-
-    .match-meta span {
-      margin: 0;
-    }
-
-    .match-meta span:nth-child(even) {
-      display: none;
-    }
-
-    .versus-row {
-      flex-direction: column;
-      gap: 14px;
-      flex-wrap: nowrap;
-    }
-
-    .team {
-      width: 100%;
-      min-width: 0;
-      gap: 7px;
-    }
-
-    .team-badge {
-      width: 70px;
-      height: 70px;
-      font-size: 23px;
-    }
-
-    .team-name {
-      font-size: 18px;
-    }
-
-    .team-desc {
-      max-width: 270px;
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .vs-divider {
-      width: 36px;
-      height: 36px;
-      font-size: 13px;
-      margin: 0;
-    }
-
-    .score-display {
-      margin-top: 22px;
-      gap: 5px;
-    }
-
-    .score-input {
-      width: 68px;
-      font-size: 46px;
-    }
-
-    .score-sep {
-      font-size: 27px;
-    }
-
-    .score-btn {
-      width: 26px;
-      height: 26px;
-    }
-
-    .score-hint {
-      font-size: 10px;
-      line-height: 1.4;
-      margin: 8px auto 0;
-      max-width: 250px;
-    }
-
-    .stats-bar {
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin: 16px 0;
-    }
-
-    .stat-card {
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-    }
-
-    .stat-value {
-      font-size: 20px;
-      order: 2;
-    }
-
-    .stat-label {
-      margin-top: 0;
-      font-size: 11px;
-    }
-
-    .bet-section,
-    .players-section {
-      margin: 24px 0;
-    }
-
-    .section-title {
-      font-size: 17px;
-      margin-bottom: 12px;
-    }
-
-    .odds-grid {
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .odd-card {
-      padding: 13px 12px;
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      align-items: center;
-      column-gap: 10px;
-      text-align: left;
-    }
-
-    .odd-label {
-      margin-bottom: 0;
-      font-size: 11px;
-    }
-
-    .odd-value {
-      font-size: 21px;
-    }
-
-    .odd-percent {
-      margin-top: 0;
-      font-size: 10px;
-    }
-
-    .bet-form {
-      padding: 16px;
-    }
-
-    .input-row {
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .input-row input {
-      min-width: 100%;
-      padding: 11px 12px;
-      font-size: 13px;
-    }
-
-    .quick-amounts {
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .quick-btn {
-      flex: 1 1 calc(33.333% - 6px);
-      padding: 7px 8px;
-      font-size: 11px;
-    }
-
-    .payout-preview {
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .payout-label {
-      font-size: 11px;
-    }
-
-    .payout-amount {
-      font-size: 18px;
-    }
-
-    .btn-bet {
-      padding: 13px;
-      font-size: 15px;
-    }
-
-    .players-grid {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .player-list-header {
-      padding: 12px 14px;
-      font-size: 13px;
-    }
-
-    .player-item {
-      gap: 3px;
-      padding: 7px 8px;
-    }
-
-    .player-item .p-num,
-    .player-item .p-name,
-    .player-item .p-pos {
-      font-size: 12px;
-      padding: 4px;
-    }
-
-    .player-item .p-num {
-      width: 34px;
-    }
-
-    .player-item .p-pos {
-      width: 52px;
-    }
-
-    .player-item .btn-del {
-      opacity: 1;
-      font-size: 12px;
-    }
-
-    .leaderboard {
-      padding: 16px 12px;
-      margin: 24px 0 32px;
-    }
-
-    .lb-row {
-      gap: 6px;
-      font-size: 12px;
-    }
-
-    .lb-rank {
-      width: 24px;
-    }
-
-    .lb-name {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .lb-pick {
-      font-size: 9px;
-      padding: 2px 5px;
-      white-space: nowrap;
-    }
-
-    .lb-amount {
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    footer {
-      padding: 18px 0 32px;
-      font-size: 10px;
-      line-height: 1.5;
-    }
+    .pred-rank{width:auto;grid-row:1/3;align-self:center;font-size:16px}
+    .pred-r-name{font-size:13px;font-weight:500;grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .pred-r-pick{font-size:10px;padding:2px 6px;grid-column:2;justify-self:start}
+    .pred-r-score{font-size:13px;min-width:auto;grid-column:2;justify-self:start;display:inline;margin-left:0}
+    .pred-row-bottom{display:flex;align-items:center;gap:8px;grid-column:2}
+    footer{padding:18px 0 32px;font-size:10px;line-height:1.5}
   }
-
   @media (max-width: 380px) {
-    .container {
-      padding: 0 9px;
-    }
-
-    header h1 {
-      font-size: 26px;
-    }
-
-    .match-card {
-      padding-left: 10px;
-      padding-right: 10px;
-    }
-
-    .quick-btn {
-      flex-basis: calc(50% - 6px);
-    }
-
-    .score-input {
-      width: 62px;
-      font-size: 42px;
-    }
+    .container{padding:0 9px}
+    header h1{font-size:26px}
+    .match-card{padding-left:10px;padding-right:10px}
+    .score-input{width:62px;font-size:42px}
+    .pred-score-input{width:50px;height:50px;font-size:26px}
   }
-
 </style>
 </head>
 <body>
@@ -499,7 +248,7 @@
   <header>
     <div class="live-badge">TRẬN ĐẤU SẮP DIỄN RA</div>
     <h1>Team 9X vs Team 8X</h1>
-    <p>Đặt cược vui — Ai sẽ thắng trận derby thế hệ?</p>
+    <p>Dự đoán kết quả — Ai sẽ thắng trận derby thế hệ?</p>
   </header>
 
   <div class="status-bar">
@@ -527,11 +276,9 @@
         <div class="team-desc">Thế hệ Millennials — Kinh nghiệm & Sức mạnh</div>
       </div>
     </div>
-
     <div class="score-display">
       <div class="score-wrap">
-        <input type="number" class="score-input left" id="score9x" value="0" min="0" max="99"
-               oninput="onScoreEdit()" onfocus="this.select()" />
+        <input type="number" class="score-input left" id="score9x" value="0" min="0" max="99" oninput="onScoreEdit()" onfocus="this.select()" />
         <div class="score-btns">
           <button class="score-btn" onclick="adjustScore('9x',-1)">−</button>
           <button class="score-btn" onclick="adjustScore('9x',+1)">+</button>
@@ -539,8 +286,7 @@
       </div>
       <div class="score-sep">:</div>
       <div class="score-wrap">
-        <input type="number" class="score-input right" id="score8x" value="0" min="0" max="99"
-               oninput="onScoreEdit()" onfocus="this.select()" />
+        <input type="number" class="score-input right" id="score8x" value="0" min="0" max="99" oninput="onScoreEdit()" onfocus="this.select()" />
         <div class="score-btns">
           <button class="score-btn" onclick="adjustScore('8x',-1)">−</button>
           <button class="score-btn" onclick="adjustScore('8x',+1)">+</button>
@@ -548,51 +294,68 @@
       </div>
     </div>
     <div class="score-save-indicator" id="scoreSaveIndicator"></div>
-    <div class="score-hint">Click vào số hoặc dùng nút +/− để cập nhật tỉ số</div>
+    <div class="score-hint">Click vào số hoặc dùng nút +/− để cập nhật tỉ số thực tế</div>
   </div>
 
   <!-- Stats -->
   <div class="stats-bar">
-    <div class="stat-card"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Tổng lượt cược</div></div>
-    <div class="stat-card"><div class="stat-value" id="statPool">0🍌</div><div class="stat-label">Tổng 🍌 cược</div></div>
-    <div class="stat-card"><div class="stat-value" id="statTop">—</div><div class="stat-label">Cược lớn nhất</div></div>
+    <div class="stat-card"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Lượt dự đoán</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat9x">0%</div><div class="stat-label">Chọn 9X thắng</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat8x">0%</div><div class="stat-label">Chọn 8X thắng</div></div>
   </div>
 
-  <!-- Odds -->
-  <div class="bet-section">
-    <div class="section-title">Tỷ lệ cược</div>
-    <div class="odds-grid">
-      <div class="odd-card" data-pick="9x" onclick="selectPick(this,'9x')">
-        <div class="odd-label">Team 9X thắng</div><div class="odd-value">2.10</div>
-        <div class="odd-percent" id="pct9x">—</div>
+  <!-- Prediction -->
+  <div class="predict-section">
+    <div class="section-title">Dự đoán kết quả</div>
+
+    <div class="pick-grid">
+      <div class="pick-card" data-pick="9x" onclick="selectPick(this,'9x')">
+        <div class="pick-icon">🔴</div>
+        <div>
+          <div class="pick-label">Dự đoán</div>
+          <div class="pick-text">9X Thắng</div>
+        </div>
+        <div class="pick-percent" id="pct9x">—</div>
       </div>
-      <div class="odd-card" data-pick="draw" onclick="selectPick(this,'draw')">
-        <div class="odd-label">Hoà</div><div class="odd-value">3.25</div>
-        <div class="odd-percent" id="pctDraw">—</div>
+      <div class="pick-card" data-pick="draw" onclick="selectPick(this,'draw')">
+        <div class="pick-icon">🤝</div>
+        <div>
+          <div class="pick-label">Dự đoán</div>
+          <div class="pick-text">Hoà</div>
+        </div>
+        <div class="pick-percent" id="pctDraw">—</div>
       </div>
-      <div class="odd-card" data-pick="8x" onclick="selectPick(this,'8x')">
-        <div class="odd-label">Team 8X thắng</div><div class="odd-value">2.40</div>
-        <div class="odd-percent" id="pct8x">—</div>
+      <div class="pick-card" data-pick="8x" onclick="selectPick(this,'8x')">
+        <div class="pick-icon">🔵</div>
+        <div>
+          <div class="pick-label">Dự đoán</div>
+          <div class="pick-text">8X Thắng</div>
+        </div>
+        <div class="pick-percent" id="pct8x">—</div>
       </div>
     </div>
-    <div class="bet-form">
-      <label>Đặt cược của bạn</label>
-      <div class="input-row">
-        <input type="text" id="betName" placeholder="Tên của bạn" maxlength="30" />
-        <input type="number" id="betAmount" placeholder="Số 🍌 (🍌)" min="10000" step="10000" value="100000" oninput="updatePayout()" />
+
+    <div class="predict-form">
+      <label>Tên của bạn</label>
+      <input type="text" class="name-input" id="predName" placeholder="Nhập tên..." maxlength="30" />
+
+      <div class="pred-score-section">
+        <div class="pred-score-label">Tỉ số dự đoán</div>
+        <div class="pred-score-row">
+          <div class="pred-team-col">
+            <div class="pred-team-name t9x">9X</div>
+            <input type="number" class="pred-score-input t9x" id="pred9x" value="0" min="0" max="99" onfocus="this.select()" oninput="validatePredScore()" />
+          </div>
+          <div class="pred-score-sep">:</div>
+          <div class="pred-team-col">
+            <div class="pred-team-name t8x">8X</div>
+            <input type="number" class="pred-score-input t8x" id="pred8x" value="0" min="0" max="99" onfocus="this.select()" oninput="validatePredScore()" />
+          </div>
+        </div>
+        <div class="pred-validation" id="predValidation"></div>
       </div>
-      <div class="quick-amounts">
-        <button class="quick-btn" onclick="setAmount(50000)">50🍌</button>
-        <button class="quick-btn" onclick="setAmount(100000)">100🍌</button>
-        <button class="quick-btn" onclick="setAmount(200000)">200🍌</button>
-        <button class="quick-btn" onclick="setAmount(500000)">500🍌</button>
-        <button class="quick-btn" onclick="setAmount(1000000)">1M🍌</button>
-      </div>
-      <div class="payout-preview">
-        <span class="payout-label">Số 🍌 thắng dự kiến</span>
-        <span class="payout-amount" id="payoutAmount">210,000 🍌</span>
-      </div>
-      <button class="btn-bet" id="btnBet" onclick="placeBet()">Đặt cược ngay ⚡</button>
+
+      <button class="btn-predict" id="btnPredict" onclick="submitPrediction()">Gửi dự đoán ⚡</button>
     </div>
   </div>
 
@@ -616,16 +379,16 @@
     </div>
   </div>
 
-  <!-- Leaderboard -->
-  <div class="leaderboard">
-    <div class="section-title">Bảng xếp hạng đặt cược</div>
-    <div id="leaderboard">
+  <!-- Predictions Board -->
+  <div class="predictions-board">
+    <div class="section-title">Bảng dự đoán</div>
+    <div id="predictionsBoard">
       <div class="lb-loading"><div class="spinner"></div><div>Đang tải dữ liệu...</div></div>
     </div>
   </div>
 
   <footer>
-    <p>Trang cá cược vui giữa anh em Chim Lợn — không sử dụng 💵 thật 😄</p>
+    <p>Trang dự đoán vui giữa anh em Chim Lợn 😄</p>
     <p style="margin-top:6px;">Made with ❤️ — <a href="#">⚽ Clionidae</a></p>
   </footer>
 </div>
@@ -636,26 +399,21 @@
 // ╔══════════════════════════════════════════════════════════╗
 // ║  👇 PASTE URL GOOGLE APPS SCRIPT CỦA BẠN VÀO DƯỚI ĐÂY ║
 // ╚══════════════════════════════════════════════════════════╝
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygBah3VQ_TY9KgYbWMCC2o4A640qhPJ6TE6GdUQXaRqK2ivAMFAlI9QqKGVBFji4fuww/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby27gYVWhlaz8BXVLZH2YGhY5A-cTWm2qHNZQhE4kilqqlJiVQxwL5BC3dToRM91yii/exec';
 
 // ── State ──
 let currentPick = '9x';
-const odds = { '9x': 2.10, draw: 3.25, '8x': 2.40 };
-let allBets = [];
+let allPredictions = [];
 let allPlayers = [];
 let isSubmitting = false;
-
-// Auto-save timers
-let playerSaveTimer = null;
-let playersDirty = false;
-let scoreSaveTimer = null;
-let scoreDirty = false;
+let playerSaveTimer = null, playersDirty = false;
+let scoreSaveTimer = null, scoreDirty = false;
 
 // ── Init ──
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelector('[data-pick="9x"]').classList.add('selected-9x');
+  document.querySelector('[data-pick="9x"]').classList.add('active-9x');
   loadAll();
-  setInterval(loadBetsOnly, 30000);
+  setInterval(loadPredictionsOnly, 30000);
 });
 
 async function loadAll() {
@@ -663,27 +421,100 @@ async function loadAll() {
     const res = await fetch(GOOGLE_SCRIPT_URL + '?action=all');
     const data = await res.json();
     if (data.success) {
-      allBets = data.bets || [];
+      allPredictions = data.predictions || [];
       allPlayers = data.players || [];
-      renderLeaderboard(); updateStats(); renderPlayers();
-      // Load score
+      renderPredictions(); updateStats(); renderPlayers();
       if (data.score) {
         document.getElementById('score9x').value = data.score.score_9x || 0;
         document.getElementById('score8x').value = data.score.score_8x || 0;
       }
       setStatus(true, 'Đã kết nối Google Sheets');
-    } else {
-      setStatus(false, 'Lỗi: ' + (data.error || 'Không rõ'));
-    }
+    } else { setStatus(false, 'Lỗi: ' + (data.error || 'Không rõ')); }
   } catch (err) { setStatus(false, 'Không kết nối được'); console.error(err); }
 }
 
-async function loadBetsOnly() {
+async function loadPredictionsOnly() {
   try {
-    const res = await fetch(GOOGLE_SCRIPT_URL + '?action=bets');
+    const res = await fetch(GOOGLE_SCRIPT_URL + '?action=predictions');
     const data = await res.json();
-    if (data.success) { allBets = data.bets || []; renderLeaderboard(); updateStats(); }
+    if (data.success) { allPredictions = data.predictions || []; renderPredictions(); updateStats(); }
   } catch (err) { console.error(err); }
+}
+
+// ══════════════════════════════
+//  PREDICTION
+// ══════════════════════════════
+
+function selectPick(el, pick) {
+  document.querySelectorAll('.pick-card').forEach(c => c.classList.remove('active-9x','active-draw','active-8x'));
+  el.classList.add('active-' + pick);
+  currentPick = pick;
+  // Auto-adjust pred score to match pick
+  autoAdjustPredScore();
+  validatePredScore();
+}
+
+function autoAdjustPredScore() {
+  const p9 = parseInt(document.getElementById('pred9x').value) || 0;
+  const p8 = parseInt(document.getElementById('pred8x').value) || 0;
+
+  if (currentPick === '9x' && p9 <= p8) {
+    document.getElementById('pred9x').value = p8 + 1;
+  } else if (currentPick === '8x' && p8 <= p9) {
+    document.getElementById('pred8x').value = p9 + 1;
+  } else if (currentPick === 'draw' && p9 !== p8) {
+    document.getElementById('pred8x').value = p9;
+  }
+}
+
+function validatePredScore() {
+  const p9 = parseInt(document.getElementById('pred9x').value) || 0;
+  const p8 = parseInt(document.getElementById('pred8x').value) || 0;
+  const el = document.getElementById('predValidation');
+
+  let valid = true;
+  if (currentPick === '9x' && p9 <= p8) {
+    el.textContent = 'Chọn 9X thắng → tỉ số 9X phải lớn hơn 8X';
+    el.className = 'pred-validation error'; valid = false;
+  } else if (currentPick === '8x' && p8 <= p9) {
+    el.textContent = 'Chọn 8X thắng → tỉ số 8X phải lớn hơn 9X';
+    el.className = 'pred-validation error'; valid = false;
+  } else if (currentPick === 'draw' && p9 !== p8) {
+    el.textContent = 'Chọn Hoà → tỉ số 2 đội phải bằng nhau';
+    el.className = 'pred-validation error'; valid = false;
+  } else {
+    el.textContent = '✓ Tỉ số hợp lệ';
+    el.className = 'pred-validation ok';
+  }
+  return valid;
+}
+
+async function submitPrediction() {
+  if (isSubmitting) return;
+  const name = document.getElementById('predName').value.trim();
+  if (!name) { showToast('Nhập tên trước nhé! 😅','error'); return; }
+  if (!validatePredScore()) { showToast('Tỉ số không khớp với lựa chọn!','error'); return; }
+
+  const pickLabel = currentPick==='9x'?'Team 9X thắng':currentPick==='8x'?'Team 8X thắng':'Hoà';
+  const p9 = parseInt(document.getElementById('pred9x').value) || 0;
+  const p8 = parseInt(document.getElementById('pred8x').value) || 0;
+
+  const btn = document.getElementById('btnPredict');
+  btn.disabled = true; btn.textContent = 'Đang gửi...'; isSubmitting = true;
+
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method:'POST', headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify({action:'predict', name, pick:pickLabel, pred_9x:p9, pred_8x:p8})
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Dự đoán thành công! 🎉 ' + name + ' → ' + pickLabel + ' (' + p9 + '-' + p8 + ')','success');
+      document.getElementById('predName').value = '';
+      await loadPredictionsOnly();
+    } else { showToast('Lỗi: ' + (data.error||'Thử lại'),'error'); }
+  } catch (err) { showToast('Không gửi được — kiểm tra kết nối','error'); }
+  finally { btn.disabled = false; btn.textContent = 'Gửi dự đoán ⚡'; isSubmitting = false; }
 }
 
 // ══════════════════════════════
@@ -691,229 +522,136 @@ async function loadBetsOnly() {
 // ══════════════════════════════
 
 function adjustScore(team, delta) {
-  const el = document.getElementById('score' + team);
-  let val = parseInt(el.value) || 0;
-  val = Math.max(0, Math.min(99, val + delta));
-  el.value = val;
-  onScoreEdit();
+  const el = document.getElementById('score'+team);
+  let v = Math.max(0, Math.min(99, (parseInt(el.value)||0) + delta));
+  el.value = v; onScoreEdit();
 }
-
 function onScoreEdit() {
-  // Clamp values
   ['score9x','score8x'].forEach(id => {
-    const el = document.getElementById(id);
-    let v = parseInt(el.value);
-    if (isNaN(v) || v < 0) v = 0;
-    if (v > 99) v = 99;
-    el.value = v;
+    const el = document.getElementById(id); let v = parseInt(el.value);
+    if (isNaN(v)||v<0) v=0; if (v>99) v=99; el.value=v;
   });
   scheduleScoreSave();
 }
-
 function scheduleScoreSave() {
-  scoreDirty = true;
-  setScoreSaveIndicator('saving', 'Đang lưu...');
+  scoreDirty=true; setScoreInd('saving','Đang lưu...');
   if (scoreSaveTimer) clearTimeout(scoreSaveTimer);
   scoreSaveTimer = setTimeout(saveScore, 1000);
 }
-
 async function saveScore() {
   if (!scoreDirty) return;
   try {
-    const res = await fetch(GOOGLE_SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({
-        action: 'save_score',
-        score_9x: parseInt(document.getElementById('score9x').value) || 0,
-        score_8x: parseInt(document.getElementById('score8x').value) || 0
-      })
-    });
+    const res = await fetch(GOOGLE_SCRIPT_URL, {method:'POST',headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({action:'save_score',score_9x:parseInt(document.getElementById('score9x').value)||0,score_8x:parseInt(document.getElementById('score8x').value)||0})});
     const data = await res.json();
-    if (data.success) {
-      scoreDirty = false;
-      setScoreSaveIndicator('saved', 'Đã lưu tỉ số ✓');
-      setTimeout(() => { if (!scoreDirty) setScoreSaveIndicator('',''); }, 3000);
-    } else {
-      setScoreSaveIndicator('saving', 'Lỗi lưu!');
-    }
-  } catch (err) {
-    setScoreSaveIndicator('saving', 'Lỗi kết nối');
-    console.error(err);
-  }
+    if (data.success) { scoreDirty=false; setScoreInd('saved','Đã lưu tỉ số ✓'); setTimeout(()=>{if(!scoreDirty)setScoreInd('','')},3000); }
+    else setScoreInd('saving','Lỗi lưu!');
+  } catch(err) { setScoreInd('saving','Lỗi kết nối'); }
 }
-
-function setScoreSaveIndicator(cls, text) {
-  const el = document.getElementById('scoreSaveIndicator');
-  el.className = 'score-save-indicator' + (cls ? ' ' + cls : '');
-  el.textContent = text;
-}
+function setScoreInd(cls,txt) { const el=document.getElementById('scoreSaveIndicator'); el.className='score-save-indicator'+(cls?' '+cls:''); el.textContent=txt; }
 
 // ══════════════════════════════════
 //  PLAYERS — Editable + Auto Save
 // ══════════════════════════════════
 
-function renderPlayers() {
-  renderTeamPlayers('9X','items9x');
-  renderTeamPlayers('8X','items8x');
-}
-
-function renderTeamPlayers(team, containerId) {
-  const container = document.getElementById(containerId);
-  const teamPlayers = allPlayers.filter(p => p.team === team);
-  container.innerHTML = teamPlayers.map((p, i) => {
+function renderPlayers() { renderTeam('9X','items9x'); renderTeam('8X','items8x'); }
+function renderTeam(team, cid) {
+  const c = document.getElementById(cid);
+  const tp = allPlayers.filter(p=>p.team===team);
+  c.innerHTML = tp.map(p => {
     const gi = allPlayers.indexOf(p);
-    return '<div class="player-item" data-idx="'+gi+'">' +
-      '<input class="p-num" value="'+escapeAttr(p.number)+'" placeholder="#" maxlength="3" onchange="onPlayerEdit()" />' +
-      '<input class="p-name" value="'+escapeAttr(p.name)+'" placeholder="Tên cầu thủ" maxlength="30" onchange="onPlayerEdit()" />' +
-      '<select class="p-pos" onchange="onPlayerEdit()">' +
-      '<option value="GK"' + (p.position === 'GK' ? ' selected' : '') + '>GK</option>' +
-      '<option value="RB"' + (p.position === 'RB' ? ' selected' : '') + '>RB</option>' +
-      '<option value="CB"' + (p.position === 'CB' ? ' selected' : '') + '>CB</option>' +
-      '<option value="LB"' + (p.position === 'LB' ? ' selected' : '') + '>LB</option>' +
-      '<option value="DM"' + (p.position === 'DM' ? ' selected' : '') + '>DM</option>' +
-      '<option value="CM"' + (p.position === 'CM' ? ' selected' : '') + '>CM</option>' +
-      '<option value="RM"' + (p.position === 'RM' ? ' selected' : '') + '>RM</option>' +
-      '<option value="LM"' + (p.position === 'LM' ? ' selected' : '') + '>LM</option>' +
-      '<option value="AM"' + (p.position === 'AM' ? ' selected' : '') + '>AM</option>' +
-      '<option value="RW"' + (p.position === 'RW' ? ' selected' : '') + '>RW</option>' +
-      '<option value="LW"' + (p.position === 'LW' ? ' selected' : '') + '>LW</option>' +
-      '<option value="ST"' + (p.position === 'ST' ? ' selected' : '') + '>ST</option>' +
-      '</select>' +
+    return '<div class="player-item" data-idx="'+gi+'">'+
+      '<input class="p-num" value="'+esc(p.number)+'" placeholder="#" maxlength="3" onchange="onPlayerEdit()" />'+
+      '<input class="p-name" value="'+esc(p.name)+'" placeholder="Tên cầu thủ" maxlength="30" onchange="onPlayerEdit()" />'+
+      '<select class="p-pos" onchange="onPlayerEdit()">'+
+      ['GK','RB','CB','LB','DM','CM','RM','LM','AM','RW','LW','ST'].map(pos=>
+        '<option value="'+pos+'"'+(p.position===pos?' selected':'')+'>'+pos+'</option>'
+      ).join('')+'</select>'+
       '<button class="btn-del" onclick="removePlayer('+gi+')" title="Xoá">✕</button></div>';
   }).join('');
 }
-
 function addPlayer(team) {
-  const n = allPlayers.filter(p => p.team === team).length + 1;
-  allPlayers.push({team,number:String(n),name:'',position:'MF'});
+  const n = allPlayers.filter(p=>p.team===team).length+1;
+  allPlayers.push({team,number:String(n),name:'',position:'CM'});
   renderPlayers();
-  const cid = team==='9X'?'items9x':'items8x';
-  const items = document.getElementById(cid).querySelectorAll('.player-item');
+  const items = document.getElementById(team==='9X'?'items9x':'items8x').querySelectorAll('.player-item');
   if (items.length) items[items.length-1].querySelector('.p-name').focus();
   schedulePlayerSave();
 }
-
-function removePlayer(idx) {
-  allPlayers.splice(idx,1); renderPlayers(); schedulePlayerSave();
-}
-
-function onPlayerEdit() { readPlayersFromDOM(); schedulePlayerSave(); }
-
-function readPlayersFromDOM() {
-  const np = [];
-  ['9X','8X'].forEach(team => {
-    document.getElementById(team==='9X'?'items9x':'items8x').querySelectorAll('.player-item').forEach(item => {
-      np.push({team, number:item.querySelector('.p-num').value.trim(),
-        name:item.querySelector('.p-name').value.trim(),
-        position:item.querySelector('.p-pos').value.trim().toUpperCase()});
+function removePlayer(i) { allPlayers.splice(i,1); renderPlayers(); schedulePlayerSave(); }
+function onPlayerEdit() { readDOM(); schedulePlayerSave(); }
+function readDOM() {
+  const np=[];
+  ['9X','8X'].forEach(t=>{
+    document.getElementById(t==='9X'?'items9x':'items8x').querySelectorAll('.player-item').forEach(item=>{
+      np.push({team:t,number:item.querySelector('.p-num').value.trim(),name:item.querySelector('.p-name').value.trim(),position:item.querySelector('.p-pos').value.trim().toUpperCase()});
     });
   });
-  allPlayers = np;
+  allPlayers=np;
 }
-
 function schedulePlayerSave() {
-  playersDirty = true;
-  setPlayerSaveIndicator('unsaved','Chưa lưu');
-  if (playerSaveTimer) clearTimeout(playerSaveTimer);
-  playerSaveTimer = setTimeout(savePlayers, 1500);
+  playersDirty=true; setPlayInd('unsaved','Chưa lưu');
+  if(playerSaveTimer)clearTimeout(playerSaveTimer);
+  playerSaveTimer=setTimeout(savePlayers,1500);
 }
-
 async function savePlayers() {
-  if (!playersDirty) return;
-  setPlayerSaveIndicator('saving','Đang lưu...');
+  if(!playersDirty)return; setPlayInd('saving','Đang lưu...');
   try {
-    const res = await fetch(GOOGLE_SCRIPT_URL, {
-      method:'POST', headers:{'Content-Type':'text/plain'},
-      body: JSON.stringify({action:'save_players',players:allPlayers})
-    });
-    const data = await res.json();
-    if (data.success) {
-      playersDirty = false;
-      setPlayerSaveIndicator('saved','Đã lưu ✓');
-      setTimeout(() => { if (!playersDirty) setPlayerSaveIndicator('',''); }, 3000);
-    } else { setPlayerSaveIndicator('unsaved','Lỗi lưu!'); }
-  } catch (err) { setPlayerSaveIndicator('unsaved','Lỗi kết nối'); console.error(err); }
+    const res=await fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'save_players',players:allPlayers})});
+    const data=await res.json();
+    if(data.success){playersDirty=false;setPlayInd('saved','Đã lưu ✓');setTimeout(()=>{if(!playersDirty)setPlayInd('','')},3000)}
+    else setPlayInd('unsaved','Lỗi lưu!');
+  } catch(err){setPlayInd('unsaved','Lỗi kết nối')}
 }
-
-function setPlayerSaveIndicator(cls,text) {
-  const el = document.getElementById('saveIndicator');
-  el.className = 'save-indicator' + (cls ? ' '+cls : '');
-  el.textContent = text;
-}
+function setPlayInd(cls,txt){const el=document.getElementById('saveIndicator');el.className='save-indicator'+(cls?' '+cls:'');el.textContent=txt}
 
 // ══════════════════════════
-//  BETTING
+//  RENDER
 // ══════════════════════════
 
-async function placeBet() {
-  if (isSubmitting) return;
-  const name = document.getElementById('betName').value.trim();
-  const amount = parseInt(document.getElementById('betAmount').value) || 0;
-  if (!name) { showToast('Nhập tên trước nhé! 😅','error'); return; }
-  if (amount < 10000) { showToast('Cược tối thiểu 10,000 🍌','error'); return; }
-
-  const pickLabel = currentPick==='9x'?'Team 9X':currentPick==='8x'?'Team 8X':'Hoà';
-  const co = odds[currentPick], payout = Math.round(amount*co);
-  const btn = document.getElementById('btnBet');
-  btn.disabled=true; btn.textContent='Đang gửi...'; isSubmitting=true;
-
-  try {
-    const res = await fetch(GOOGLE_SCRIPT_URL, {
-      method:'POST', headers:{'Content-Type':'text/plain'},
-      body: JSON.stringify({action:'bet',name,pick:pickLabel,amount,odds:co,payout})
-    });
-    const data = await res.json();
-    if (data.success) {
-      showToast('Đặt cược thành công! 🎉 '+name+' → '+pickLabel,'success');
-      document.getElementById('betName').value = '';
-      await loadBetsOnly();
-    } else { showToast('Lỗi: '+(data.error||'Thử lại'),'error'); }
-  } catch (err) { showToast('Không gửi được — kiểm tra kết nối','error'); }
-  finally { btn.disabled=false; btn.textContent='Đặt cược ngay ⚡'; isSubmitting=false; }
-}
-
-// ══════════════════════════
-//  RENDER HELPERS
-// ══════════════════════════
-
-function renderLeaderboard() {
-  const lb = document.getElementById('leaderboard');
-  if (!allBets.length) { lb.innerHTML='<div class="lb-empty">Chưa có ai đặt cược — Bạn là người đầu tiên? 👀</div>'; return; }
-  lb.innerHTML = allBets.map((b,i) => {
-    const rc = i<3?' lb-rank-'+(i+1):'';
-    const pk = b.pick.includes('9X')?'9x':b.pick==='Hoà'?'draw':'8x';
-    return '<div class="lb-row"><span class="lb-rank'+rc+'">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1)+'</span>' +
-      '<span class="lb-name">'+escapeHtml(b.name)+'</span>' +
-      '<span class="lb-pick lb-pick-'+pk+'">'+escapeHtml(b.pick)+'</span>' +
-      '<span class="lb-amount">'+Number(b.amount).toLocaleString('vi-VN')+'₫</span></div>';
+function renderPredictions() {
+  const board = document.getElementById('predictionsBoard');
+  if (!allPredictions.length) { board.innerHTML='<div class="pred-empty">Chưa có ai dự đoán — Bạn là người đầu tiên? 👀</div>'; return; }
+  board.innerHTML = allPredictions.map((p,i) => {
+    const pk = p.pick.includes('9X')?'9x':p.pick==='Hoà'?'draw':'8x';
+    const icon = i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1;
+    return '<div class="pred-row">'+
+      '<span class="pred-rank">'+ icon +'</span>'+
+      '<span class="pred-r-name">'+escHtml(p.name)+'</span>'+
+      '<div class="pred-row-bottom">'+
+        '<span class="pred-r-pick pick-'+pk+'">'+escHtml(p.pick)+'</span>'+
+        '<span class="pred-r-score">'+p.pred_9x+' - '+p.pred_8x+'</span>'+
+      '</div>'+
+      '</div>';
   }).join('');
 }
 
 function updateStats() {
-  const t=allBets.length, p=allBets.reduce((s,b)=>s+Number(b.amount),0);
-  const top=t?Math.max(...allBets.map(b=>Number(b.amount))):0;
-  document.getElementById('statTotal').textContent=t;
-  document.getElementById('statPool').textContent=p?formatShort(p):'0🍌';
-  document.getElementById('statTop').textContent=top?formatShort(top):'—';
-  if(t){
-    const c9=allBets.filter(b=>b.pick.includes('9X')).length;
-    const cd=allBets.filter(b=>b.pick==='Hoà').length;
-    const c8=allBets.filter(b=>b.pick.includes('8X')).length;
-    document.getElementById('pct9x').textContent=Math.round(c9/t*100)+'% chọn';
-    document.getElementById('pctDraw').textContent=Math.round(cd/t*100)+'% chọn';
-    document.getElementById('pct8x').textContent=Math.round(c8/t*100)+'% chọn';
+  const t = allPredictions.length;
+  document.getElementById('statTotal').textContent = t;
+  if (t > 0) {
+    const c9 = allPredictions.filter(p=>p.pick.includes('9X')).length;
+    const cd = allPredictions.filter(p=>p.pick==='Hoà').length;
+    const c8 = allPredictions.filter(p=>p.pick.includes('8X')).length;
+    document.getElementById('stat9x').textContent = Math.round(c9/t*100)+'%';
+    document.getElementById('stat8x').textContent = Math.round(c8/t*100)+'%';
+    document.getElementById('pct9x').textContent = Math.round(c9/t*100)+'% chọn';
+    document.getElementById('pctDraw').textContent = Math.round(cd/t*100)+'% chọn';
+    document.getElementById('pct8x').textContent = Math.round(c8/t*100)+'% chọn';
+  } else {
+    document.getElementById('stat9x').textContent = '0%';
+    document.getElementById('stat8x').textContent = '0%';
   }
 }
 
-function formatShort(n){if(n>=1e6)return(n/1e6).toFixed(1).replace('.0','')+'M₫';if(n>=1e3)return(n/1e3).toFixed(0)+'K₫';return n.toLocaleString('vi-VN')+'₫'}
-function selectPick(el,pick){document.querySelectorAll('.odd-card').forEach(c=>c.classList.remove('selected-9x','selected-draw','selected-8x'));el.classList.add('selected-'+pick);currentPick=pick;updatePayout()}
-function updatePayout(){const a=parseInt(document.getElementById('betAmount').value)||0;document.getElementById('payoutAmount').textContent=Math.round(a*odds[currentPick]).toLocaleString('vi-VN')+' 🍌'}
-function setAmount(v){document.getElementById('betAmount').value=v;updatePayout()}
+// ══════════════════════════
+//  UTILS
+// ══════════════════════════
+
 function setStatus(on,txt){document.getElementById('statusDot').className='status-dot '+(on?'online':'offline');document.getElementById('statusText').textContent=txt}
 function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;requestAnimationFrame(()=>t.classList.add('show'));setTimeout(()=>t.classList.remove('show'),3000)}
-function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function escapeAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function escHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 </script>
 </body>
 </html>
