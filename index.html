@@ -167,6 +167,331 @@
   .toast.success{background:var(--green);color:#0a0e1a}
   .toast.error{background:var(--red);color:#0a0e1a}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ── Mobile responsive ── */
+  @media (max-width: 600px) {
+    .container {
+      width: 100%;
+      padding: 0 12px;
+    }
+
+    header {
+      padding: 28px 0 18px;
+    }
+
+    .live-badge {
+      font-size: 10px;
+      padding: 5px 12px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      line-height: 1.12;
+      margin-bottom: 7px;
+    }
+
+    header p {
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 0 12px;
+    }
+
+    .status-bar {
+      font-size: 11px;
+      margin: -2px 0 12px;
+    }
+
+    .match-card {
+      padding: 24px 14px 22px;
+      margin: 16px 0;
+      border-radius: 14px;
+    }
+
+    .match-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      line-height: 1.4;
+      margin-bottom: 22px;
+    }
+
+    .match-meta span {
+      margin: 0;
+    }
+
+    .match-meta span:nth-child(even) {
+      display: none;
+    }
+
+    .versus-row {
+      flex-direction: column;
+      gap: 14px;
+      flex-wrap: nowrap;
+    }
+
+    .team {
+      width: 100%;
+      min-width: 0;
+      gap: 7px;
+    }
+
+    .team-badge {
+      width: 70px;
+      height: 70px;
+      font-size: 23px;
+    }
+
+    .team-name {
+      font-size: 18px;
+    }
+
+    .team-desc {
+      max-width: 270px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .vs-divider {
+      width: 36px;
+      height: 36px;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .score-display {
+      margin-top: 22px;
+      gap: 5px;
+    }
+
+    .score-input {
+      width: 68px;
+      font-size: 46px;
+    }
+
+    .score-sep {
+      font-size: 27px;
+    }
+
+    .score-btn {
+      width: 26px;
+      height: 26px;
+    }
+
+    .score-hint {
+      font-size: 10px;
+      line-height: 1.4;
+      margin: 8px auto 0;
+      max-width: 250px;
+    }
+
+    .stats-bar {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .stat-card {
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      order: 2;
+    }
+
+    .stat-label {
+      margin-top: 0;
+      font-size: 11px;
+    }
+
+    .bet-section,
+    .players-section {
+      margin: 24px 0;
+    }
+
+    .section-title {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .odds-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .odd-card {
+      padding: 13px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      column-gap: 10px;
+      text-align: left;
+    }
+
+    .odd-label {
+      margin-bottom: 0;
+      font-size: 11px;
+    }
+
+    .odd-value {
+      font-size: 21px;
+    }
+
+    .odd-percent {
+      margin-top: 0;
+      font-size: 10px;
+    }
+
+    .bet-form {
+      padding: 16px;
+    }
+
+    .input-row {
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .input-row input {
+      min-width: 100%;
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+
+    .quick-amounts {
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .quick-btn {
+      flex: 1 1 calc(33.333% - 6px);
+      padding: 7px 8px;
+      font-size: 11px;
+    }
+
+    .payout-preview {
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .payout-label {
+      font-size: 11px;
+    }
+
+    .payout-amount {
+      font-size: 18px;
+    }
+
+    .btn-bet {
+      padding: 13px;
+      font-size: 15px;
+    }
+
+    .players-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .player-list-header {
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .player-item {
+      gap: 3px;
+      padding: 7px 8px;
+    }
+
+    .player-item .p-num,
+    .player-item .p-name,
+    .player-item .p-pos {
+      font-size: 12px;
+      padding: 4px;
+    }
+
+    .player-item .p-num {
+      width: 34px;
+    }
+
+    .player-item .p-pos {
+      width: 52px;
+    }
+
+    .player-item .btn-del {
+      opacity: 1;
+      font-size: 12px;
+    }
+
+    .leaderboard {
+      padding: 16px 12px;
+      margin: 24px 0 32px;
+    }
+
+    .lb-row {
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .lb-rank {
+      width: 24px;
+    }
+
+    .lb-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-pick {
+      font-size: 9px;
+      padding: 2px 5px;
+      white-space: nowrap;
+    }
+
+    .lb-amount {
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    footer {
+      padding: 18px 0 32px;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .container {
+      padding: 0 9px;
+    }
+
+    header h1 {
+      font-size: 26px;
+    }
+
+    .match-card {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .quick-btn {
+      flex-basis: calc(50% - 6px);
+    }
+
+    .score-input {
+      width: 62px;
+      font-size: 42px;
+    }
+  }
+
 </style>
 </head>
 <body>
