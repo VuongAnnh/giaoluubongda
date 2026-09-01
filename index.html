@@ -188,12 +188,38 @@
     .match-meta{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;line-height:1.4;margin-bottom:22px}
     .match-meta span{margin:0}
     .match-meta span:nth-child(even){display:none}
-    .versus-row{flex-direction:column;gap:14px;flex-wrap:nowrap}
-    .team{width:100%;min-width:0;gap:7px}
-    .team-badge{width:70px;height:70px;font-size:23px}
-    .team-name{font-size:18px}
-    .team-desc{max-width:270px;font-size:11px;line-height:1.4}
-    .vs-divider{width:36px;height:36px;font-size:13px;margin:0}
+    /* Giữ 9X - VS - 8X nằm ngang trên mobile */
+    .versus-row{
+      flex-direction:row;
+      align-items:flex-start;
+      justify-content:center;
+      gap:6px;
+      flex-wrap:nowrap;
+    }
+    .team{
+      width:calc((100% - 48px) / 2);
+      min-width:0;
+      gap:6px;
+      flex-shrink:1;
+    }
+    .team-badge{
+      width:58px;
+      height:58px;
+      font-size:20px;
+    }
+    .team-name{font-size:16px;white-space:nowrap}
+    .team-desc{
+      max-width:145px;
+      font-size:10px;
+      line-height:1.35;
+    }
+    .vs-divider{
+      width:32px;
+      height:32px;
+      font-size:11px;
+      margin-top:13px;
+      flex-shrink:0;
+    }
     .score-display{margin-top:22px;gap:5px}
     .score-input{width:68px;font-size:46px}
     .score-sep{font-size:27px}
@@ -237,7 +263,11 @@
   @media (max-width: 380px) {
     .container{padding:0 9px}
     header h1{font-size:26px}
-    .match-card{padding-left:10px;padding-right:10px}
+    .match-card{padding-left:8px;padding-right:8px}
+    .team-badge{width:52px;height:52px;font-size:18px}
+    .team-name{font-size:15px}
+    .team-desc{font-size:9px;max-width:125px}
+    .vs-divider{width:29px;height:29px;font-size:10px;margin-top:11px}
     .score-input{width:62px;font-size:42px}
     .pred-score-input{width:50px;height:50px;font-size:26px}
   }
